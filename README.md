@@ -44,7 +44,7 @@ and the Japanese voices with subtitles in English, French, German, Italian, Span
 | ⚙️ | **Native PC code, no emulator** | - the PS2's program translated to C++ ahead of time<br>- its vector units and the sound processor translated too<br>- no CPU emulation at run time<br>- the picture drawn with Vulkan<br>- window, input and sound through SDL3 |
 | 💿 | **Built from your own disc** | - your USA disc image, ISO or CHD<br>- translated and compiled on your own PC<br>- one first start of about 10 minutes<br>- your discs unpacked into the `game` folder<br>- disc images only read, never changed<br>- keep the `game` folder and you need no disc image again |
 | 🖥️ | **Resolution and widescreen** | - render resolution up to 5x<br>- 16:9, 16:10 and 21:9 - widened, never stretched<br>- field of view<br>- window, fullscreen or borderless |
-| ✨ | **Post processing** | - antialiasing: FXAA, SMAA, SSAA 2x / 4x<br>- anisotropic filter<br>- bloom and its strength<br>- upscaling: bilinear or FSR 1 |
+| ✨ | **Post processing** | - antialiasing: FXAA, SMAA<br>- sharpening<br>- anisotropic filter<br>- bloom and its strength<br>- upscaling: bilinear or FSR 1 |
 | 🧰 | **RECOMP OPTIONS** | - a settings menu inside the game's own OPTIONS menu<br>- drawn in the game's own style<br>- POST PROCESSING, DISPLAY, PERFORMANCE, RENDERING, LANGUAGE<br>- texture filtering and shader compile mode<br>- Triangle sets a line back to its default |
 | 🗣️ | **The Japanese voices** | - with your Japanese disc image (SLPM-65019) and the subtitle pack<br>- the original Japanese voice cast<br>- on the Japanese lines' timing<br>- the movies with speech in their Japanese version |
 | 💬 | **Subtitles in six languages** | - English, French, German and Italian from the US disc<br>- the subtitle pack: a new translation from the Japanese into English, French, German, Italian and Spanish<br>- Japanese subtitles (the Japanese disc's own lines)<br>- Spanish weapon and mission descriptions and VR training texts<br>- subtitles in cutscenes and in gameplay, each on its own |
@@ -176,10 +176,10 @@ game's own style:
 
 | Page | Lines |
 |---|---|
-| POST PROCESSING | antialiasing (FXAA, SMAA, SSAA 2x / 4x), anisotropic filter, bloom + strength, upscaling (bilinear / FSR 1) |
+| POST PROCESSING | antialiasing (FXAA, SMAA), sharpening, anisotropic filter, bloom + strength, upscaling (bilinear / FSR 1) |
 | DISPLAY | display mode (window / fullscreen / borderless), render resolution (standard sizes up to 5x), aspect ratio (4:3, 16:9, 16:10, 21:9 - the picture widened, never stretched), field of view |
 | PERFORMANCE | V-sync, FPS, frame time, game speed (each on or off; FPS / frame time / game speed shown in a corner) |
-| RENDERING | texture filtering (accurate / fast / auto - auto is fast on Android, accurate elsewhere), shader compile mode, shader notice |
+| RENDERING | texture filtering (accurate / fast / auto - auto is fast on Android, accurate elsewhere), shader compile mode, shader notice, GPU blending (auto / fast / compatible - compatible if the picture stays black) |
 | LANGUAGE | subtitles in cutscenes / in gameplay, voices (English / Japanese), subtitle language |
 
 Up / down chooses a line, left / right changes it, **Triangle** sets a line back to its default.
