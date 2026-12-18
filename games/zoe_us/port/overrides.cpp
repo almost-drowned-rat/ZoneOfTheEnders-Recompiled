@@ -1739,9 +1739,12 @@ void HudSpriteDraw(lifted::Context& c) {
     // 0x006E4750, x 382..432.6, the box 51 columns wide at any place). Every such sprite in the sessions moves
     // with the view (0x006D3D60.. 0x006DB350: the pickups' markers and the other squads' boxes); none is a fixed
     // HUD piece, which have their place in +0x50.
+    // Also with 2 vertices (two corners; ZOE #4, 2026-12-18): the pickups' and server towers' marker box 0x006079D0
+    // (its line to the pickup is a GS-coordinate sprite, placed right already). With 4 only it fell to the zones and
+    // was narrowed about x 0 - at 21:9 it stood ~130 columns left of its pickup (frame 4731, aspect 21:9).
     float lo = 0.0f, hi = 0.0f;
     const bool placed_by_vertices = Shows3d() && x == 0.0f && F32(Read32(object + 0x54u)) == 0.0f &&
-                                    !(flags & 0x8000u) && Read32(object + 0x8Cu) == 4u &&
+                                    !(flags & 0x8000u) && (Read32(object + 0x8Cu) == 4u || Read32(object + 0x8Cu) == 2u) &&
                                     SpriteExtent(object, &lo, &hi) && hi > -512.0f && lo < 1024.0f &&
                                     hi - lo < 0.9f * 512.0f;   // (also past an edge: 0x006DB350 at x 542)
     if ((flags & 0x20u) && (std::fabs(F32(Read32(object + 0x24u))) > 0.01f ||
