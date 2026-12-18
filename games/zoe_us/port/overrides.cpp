@@ -1789,8 +1789,39 @@ void HudSpriteDraw(lifted::Context& c) {
         // - a bar's frame, its fill (whose length changes: by its centre it would jump zones as it shrinks) and
         // its name stay together (the boss bar: TEMPEST at 24, frame 86..494, fill from 88); others by their
         // centre's zone. Never stretched: a bar across the screen ends earlier in a wider picture.
-        const float left = (flags & 0x8000u) ? x - w * 0.5f : x, right = left + w, centre = left + w * 0.5f;
-        if (!Shows3d()) to = 256.0f + s * (x - 256.0f);         // a 2D screen: about the centre
+        float left = (flags & 0x8000u) ? x - w * 0.5f : x, right = left + w;
+        // Where its vertices really lie (ZOE #4, 2026-12-18): flag 0x8000 does not mean vertices about the place -
+        // "-PAUSE-" (0x00510A20, x 168, flags C044) has them at 0..176, so it spans 168..344 about the centre; taken
+        // as 80..256 it went to the left edge's zone. The vertices' extent (times the x axis) where they can be read.
+        float v0 = 0.0f, v1 = 0.0f;
+        if (SpriteExtent(object, &v0, &v1)) {
+            const float a = F32(Read32(object + 0x20u));
+            if (a > 0.0f && v1 > v0) left = x + v0 * a, right = x + v1 * a;
+        }
+        const float centre = 0.5f * (left + right);
+        // Anchored at the screen's centre (x 256): stays about the centre, as the halves above - with its vertices
+        // read, a left half at 172..256 (0x006533B0.., y 350) fell just into the left zone (centre 214).
+        const bool at_centre = x == 256.0f;
+        {   // ZOE_HUD_ZONE_LOG=1 (diagnosis, ZOE #4): each object once whose zone the vertex extent changed
+            static const bool zone_log = std::getenv("ZOE_HUD_ZONE_LOG") != nullptr;
+            if (zone_log && Shows3d()) {
+                auto zone = [](float l, float r, float c) {
+                    return (l < 128.0f || (r <= 384.0f && c < 215.0f)) ? 'L' : (r > 384.0f || c >= 297.0f) ? 'R' : 'C';
+                };
+                const float ol = (flags & 0x8000u) ? x - w * 0.5f : x;
+                const char was = zone(ol, ol + w, ol + w * 0.5f), now = at_centre ? 'C' : zone(left, right, centre);
+                static std::string seen;
+                char key[16];
+                std::snprintf(key, sizeof key, "%08X%c", unsigned(object), now);
+                if (was != now && seen.find(key) == std::string::npos) {
+                    seen += key;
+                    std::fprintf(stderr, "[hud-zone] frame %u obj %08X flags %04X pos %.1f,%.1f w %.1f verts %.1f..%.1f zone %c -> %c\n",
+                                 unsigned(Read32(kFrameCounter)), unsigned(object), unsigned(flags), x,
+                                 F32(Read32(object + 0x54u)), w, left, right, was, now);
+                }
+            }
+        }
+        if (!Shows3d() || at_centre) to = 256.0f + s * (x - 256.0f);   // a 2D screen / at the centre: about it
         else if (left < 128.0f || (right <= 384.0f && centre < 215.0f)) to = s * x;
         else if (right > 384.0f || centre >= 297.0f) to = 512.0f - s * (512.0f - x);
         else to = 256.0f + s * (x - 256.0f);
