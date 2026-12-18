@@ -1801,7 +1801,9 @@ void HudSpriteDraw(lifted::Context& c) {
         const float centre = 0.5f * (left + right);
         // Anchored at the screen's centre (x 256): stays about the centre, as the halves above - with its vertices
         // read, a left half at 172..256 (0x006533B0.., y 350) fell just into the left zone (centre 214).
-        const bool at_centre = x == 256.0f;
+        // (within half a column: two wide panels at "256.0" sliding in from below, 0x005DF1B0 / 0x005DF320, frame 11655,
+        // vertices -198..198, missed an exact test and went from the right zone to the left)
+        const bool at_centre = std::fabs(x - 256.0f) < 0.5f;
         {   // ZOE_HUD_ZONE_LOG=1 (diagnosis, ZOE #4): each object once whose zone the vertex extent changed
             static const bool zone_log = std::getenv("ZOE_HUD_ZONE_LOG") != nullptr;
             if (zone_log && Shows3d()) {
